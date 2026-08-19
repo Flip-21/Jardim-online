@@ -305,7 +305,7 @@ function criarCarta(planta) {
                         <p>
 
                             <strong>
-                                Uso / Importância
+                                Curiosidade
                             </strong>
 
                             <br>
