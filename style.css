@@ -1,0 +1,557 @@
+/* =========================
+   CONFIGURAÇÕES GERAIS
+========================= */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+
+body {
+    min-height: 100vh;
+
+    font-family: Georgia, "Times New Roman", serif;
+
+    color: #e8d8b0;
+
+    background-color: #1d1712;
+
+    background-image:
+        linear-gradient(
+            rgba(20, 14, 10, 0.75),
+            rgba(20, 14, 10, 0.75)
+        ),
+        url("imagens/fundo.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+
+    overflow-x: hidden;
+}
+
+
+/* =========================
+   CABEÇALHO
+========================= */
+
+.cabecalho {
+    text-align: center;
+
+    padding: 50px 20px 30px;
+}
+
+
+.cabecalho h1 {
+    font-size: 48px;
+
+    letter-spacing: 4px;
+
+    text-transform: uppercase;
+}
+
+
+.cabecalho p {
+    margin-top: 10px;
+
+    font-size: 18px;
+
+    letter-spacing: 2px;
+}
+
+
+/* =========================
+   COLEÇÃO
+========================= */
+
+.colecao {
+
+    width: min(1200px, 90%);
+
+    margin: 0 auto;
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(auto-fit, minmax(280px, 1fr));
+
+    gap: 35px;
+
+    justify-items: center;
+
+}
+
+/* =========================
+   SEÇÕES
+========================= */
+
+.secao {
+
+    width: 100%;
+
+    margin-bottom: 80px;
+
+}
+
+
+.titulo-secao {
+
+    text-align: center;
+
+    margin-bottom: 35px;
+
+    color: #d8d2aa;
+
+    font-family: Georgia, "Times New Roman", serif;
+
+    font-size: 30px;
+
+    text-transform: uppercase;
+
+    letter-spacing: 3px;
+
+}
+
+
+/* =========================
+   CARTA
+========================= */
+
+.carta {
+
+    width: 300px;
+
+    height: 450px;
+
+    perspective: 1000px;
+
+    cursor: pointer;
+}
+
+
+/* Parte interna que realmente gira */
+
+.carta-conteudo {
+
+    width: 100%;
+
+    height: 100%;
+
+    position: relative;
+
+    transition: transform 0.8s;
+
+    transform-style: preserve-3d;
+}
+
+
+/* Quando possuir a classe virada */
+
+.carta.virada .carta-conteudo {
+
+    transform: rotateY(180deg);
+}
+
+
+/* Frente e verso */
+
+.carta-frente,
+.carta-verso {
+
+    position: absolute;
+
+    width: 100%;
+
+    height: 100%;
+
+    backface-visibility: hidden;
+
+    -webkit-backface-visibility: hidden;
+}
+
+
+/* =========================
+   FRENTE
+========================= */
+
+.carta-frente {
+
+    transform: rotateY(0deg);
+}
+
+
+/* =========================
+   VERSO
+========================= */
+
+.carta-verso {
+
+    transform: rotateY(180deg);
+}
+
+
+/* =========================
+   CARTA
+========================= */
+
+.carta {
+    width: 300px;
+    height: 450px;
+
+    perspective: 1000px;
+
+    cursor: pointer;
+}
+
+
+/* Parte que gira */
+
+.carta-conteudo {
+    width: 100%;
+    height: 100%;
+
+    position: relative;
+
+    transition: transform 0.8s ease;
+
+    transform-style: preserve-3d;
+}
+
+
+/* Carta virada */
+
+.carta.virada .carta-conteudo {
+    transform: rotateY(180deg);
+}
+
+
+/* Frente e verso */
+
+.carta-frente,
+.carta-verso {
+    position: absolute;
+
+    width: 100%;
+    height: 100%;
+
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+}
+
+
+/* =========================
+   FRENTE DA CARTA
+========================= */
+
+.carta-frente {
+    transform: rotateY(0deg);
+}
+
+
+/* =========================
+   VERSO
+========================= */
+
+.carta-verso {
+    transform: rotateY(180deg);
+}
+
+
+/* =========================
+   MOLDURA VINTAGE
+========================= */
+
+.moldura {
+
+    position: relative;
+
+    width: 100%;
+    height: 100%;
+
+    padding: 12px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    background-color: #777b4c;
+
+    border: 3px solid #171914;
+
+    box-shadow:
+        0 8px 18px rgba(0, 0, 0, 0.65),
+        inset 0 0 0 2px #a7a878;
+
+    overflow: hidden;
+}
+
+
+/* Moldura interna preta */
+
+.moldura::before {
+
+    content: "";
+
+    position: absolute;
+
+    top: 8px;
+    left: 8px;
+    right: 8px;
+    bottom: 8px;
+
+    border: 2px solid #11130f;
+
+    pointer-events: none;
+
+    z-index: 5;
+}
+
+
+/* Pequeno efeito de envelhecimento */
+
+.moldura::after {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    background:
+        radial-gradient(
+            circle at center,
+            transparent 55%,
+            rgba(20, 20, 10, 0.25)
+        );
+
+    pointer-events: none;
+
+    z-index: 4;
+}
+
+
+/* =========================
+   ÁREA DA IMAGEM
+========================= */
+
+.imagem-container {
+
+    position: relative;
+
+    width: 100%;
+    height: 365px;
+
+    margin: 0;
+
+    overflow: hidden;
+
+    background-color: #101510;
+
+    border: 2px solid #11130f;
+
+    z-index: 2;
+}
+
+
+.imagem-container img {
+
+    width: 100%;
+    height: 100%;
+
+    display: block;
+
+    object-fit: cover;
+
+    transition: transform 0.4s ease;
+}
+
+
+/* Zoom ao passar o mouse */
+
+.carta:hover .imagem-container img {
+
+    transform: scale(1.03);
+}
+
+
+/* =========================
+   PLAQUINHA DO NOME
+========================= */
+
+.carta-frente h2 {
+
+    position: absolute;
+
+    bottom: 32px;
+
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    z-index: 10;
+
+    width: 72%;
+
+    padding: 5px 12px;
+
+    margin: 0;
+
+    text-align: center;
+
+    font-family: Georgia, "Times New Roman", serif;
+
+    font-size: 17px;
+
+    font-weight: bold;
+
+    letter-spacing: 1px;
+
+    text-transform: uppercase;
+
+    color: #38372b;
+
+    background: #d8d2aa;
+
+    border: 2px solid #38382d;
+
+    box-shadow:
+        0 2px 4px rgba(0, 0, 0, 0.45);
+}
+
+
+/* =========================
+   TEXTO INFERIOR
+========================= */
+
+.carta-frente .categoria {
+
+    position: absolute;
+
+    bottom: 10px;
+
+    left: 0;
+
+    right: 0;
+
+    z-index: 10;
+
+    margin: 0;
+
+    text-align: center;
+
+    font-family: Georgia, "Times New Roman", serif;
+
+    font-size: 11px;
+
+    letter-spacing: 2px;
+
+    text-transform: uppercase;
+
+    color: #e4dfbd;
+}
+
+
+/* =========================
+   VERSO DA CARTA
+========================= */
+
+.carta-verso .moldura {
+
+    padding: 18px;
+
+    background-color: #777b4c;
+
+    color: #1b1c14;
+
+    overflow: hidden;
+
+    justify-content: flex-start;
+
+}
+
+
+.carta-verso h2 {
+
+    width: 100%;
+
+    padding: 8px;
+
+    margin-bottom: 20px;
+
+    text-align: center;
+
+    font-size: 22px;
+
+    text-transform: uppercase;
+
+    color: #34372a;
+
+    background-color: #d8d2aa;
+
+    border: 2px solid #38382d;
+
+}
+
+
+.informacoes {
+
+    width: 100%;
+
+}
+
+
+.informacoes {
+    width: 100%;
+}
+
+
+.informacoes p {
+
+    width: 100%;
+
+    margin-bottom: 9px;
+
+    font-size: 12.5px;
+
+    line-height: 1.25;
+
+}
+
+
+.informacoes strong {
+
+    font-size: 11px;
+
+    text-transform: uppercase;
+
+    letter-spacing: 0.8px;
+
+}
+
+
+.informacoes em {
+
+    font-size: 12.5px;
+
+}
+
+
+.clique-voltar {
+
+    margin-top: auto;
+
+    padding-top: 10px;
+
+    width: 100%;
+
+    text-align: center;
+
+    font-size: 11px;
+
+    font-style: italic;
+
+    opacity: 0.7;
+
+}
